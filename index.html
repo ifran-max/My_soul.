@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love, Snowber</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b010d;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* The central love note */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 8px 32px 0 rgba(231, 76, 60, 0.3);
+            z-index: 1000;
+            max-width: 90%;
+            width: 400px;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        h1 {
+            color: #ff4757;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #f1f2f6;
+        }
+
+        .heart-icon {
+            color: #ff4757;
+            font-size: 3rem;
+            animation: pulse 1.5s infinite;
+            margin-top: 15px;
+        }
+
+        /* Background falling text style */
+        .love-text {
+            position: absolute;
+            color: rgba(255, 107, 129, 0.2);
+            font-weight: bold;
+            pointer-events: none;
+            white-space: nowrap;
+            user-select: none;
+            will-change: transform;
+        }
+
+        /* Floating animations */
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Snowber</h1>
+        <p>You are my heart, my soul, and my entire world. Look at how much I love you...</p>
+        <div class="heart-icon">❤️</div>
+    </div>
+
+    <script>
+        // Array of love messages to alternate
+        const messages = [
+            "I Love You", 
+            "Snowber ❤️", 
+            "You are my heart", 
+            "Always & Forever", 
+            "My Queen 👑"
+        ];
+
+        function createLoveMessage() {
+            const container = document.body;
+            const textElement = document.createElement('div');
+            
+            // Randomly select a message
+            textElement.innerText = messages[Math.floor(Math.random() * messages.length)];
+            textElement.classList.add('love-text');
+            
+            // Randomize positioning and font sizes for depth
+            const startX = Math.random() * window.innerWidth;
+            const startY = -50; 
+            const fontSize = Math.random() * (32 - 14) + 14; // Sizes between 14px and 32px
+            const duration = Math.random() * (8 - 4) + 4; // Speed between 4s and 8s
+            const opacity = Math.random() * (0.6 - 0.15) + 0.15; // Varying opacity
+
+            textElement.style.left = `${startX}px`;
+            textElement.style.top = `${startY}px`;
+            textElement.style.fontSize = `${fontSize}px`;
+            textElement.style.color = `rgba(255, ${Math.floor(Math.random() * 100 + 50)}, ${Math.floor(Math.random() * 120 + 100)}, ${opacity})`;
+            
+            container.appendChild(textElement);
+
+            // Smooth CSS animation handling via Web Animations API for high performance
+            const animation = textElement.animate([
+                { transform: `translateY(0px) rotate(${Math.random() * 20 - 10}deg)` },
+                { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 40 - 20}deg)` }
+            ], {
+                duration: duration * 1000,
+                easing: 'linear'
+            });
+
+            // Clean up elements once they disappear off-screen
+            animation.onfinish = () => {
+                textElement.remove();
+            };
+        }
+
+        // Instantly generate a batch when the page loads so it's already full
+        for(let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const textElement = document.createElement('div');
+                textElement.innerText = messages[Math.floor(Math.random() * messages.length)];
+                textElement.classList.add('love-text');
+                
+                const startX = Math.random() * window.innerWidth;
+                const startY = Math.random() * window.innerHeight; // Spread across the whole screen initially
+                const fontSize = Math.random() * (28 - 14) + 14;
+                const duration = Math.random() * (8 - 4) + 4;
+                const opacity = Math.random() * (0.5 - 0.15) + 0.15;
+
+                textElement.style.left = `${startX}px`;
+                textElement.style.top = `${startY}px`;
+                textElement.style.fontSize = `${fontSize}px`;
+                textElement.style.color = `rgba(255, 107, 129, ${opacity})`;
+                
+                document.body.appendChild(textElement);
+                
+                const animation = textElement.animate([
+                    { transform: `translateY(0px)` },
+                    { transform: `translateY(${window.innerHeight - startY + 50}px)` }
+                ], {
+                    duration: duration * 1000 * ((window.innerHeight - startY) / window.innerHeight),
+                    easing: 'linear'
+                });
+
+                animation.onfinish = () => textElement.remove();
+            }, Math.random() * 500);
+        }
+
+        // Continuously generate an infinite rain of love messages
+        setInterval(createLoveMessage, 80);
+    </script>
+</body>
+</html>
